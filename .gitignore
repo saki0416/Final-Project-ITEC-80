@@ -1,0 +1,16 @@
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Starter placeholder; add a real resume only when ready.
+/assets/resume.pdf
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and tooling files
+.vscode/
+.idea/
