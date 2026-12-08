@@ -8,6 +8,8 @@ const yearElement = document.querySelector("#current-year");
 const skillCards = document.querySelectorAll(".skill-card");
 const typedName = document.querySelector("#typed-name");
 const sections = document.querySelectorAll("main section[id], #contact");
+const portraitFrame = document.querySelector(".portrait-frame");
+const portraitVideo = document.querySelector(".portrait-frame__video");
 
 function closeMenu() {
   menuButton.setAttribute("aria-expanded", "false");
@@ -58,6 +60,31 @@ skillCards.forEach((card) => {
     card.querySelector(".skill-card__detail").hidden = isExpanded;
   });
 });
+
+if (portraitFrame && portraitVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const syncPortraitPlayback = () => {
+    const shouldPlay = portraitFrame.matches(":hover") || portraitFrame.contains(document.activeElement);
+    portraitFrame.classList.toggle("is-playing", shouldPlay);
+
+    if (shouldPlay) {
+      portraitVideo.play().catch((error) => {
+        if (error.name !== "AbortError") {
+          portraitFrame.classList.remove("is-playing");
+          console.error("Could not play the portrait hover video.", error);
+        }
+      });
+      return;
+    }
+
+    portraitVideo.pause();
+    portraitVideo.currentTime = 0;
+  };
+
+  portraitFrame.addEventListener("pointerenter", syncPortraitPlayback);
+  portraitFrame.addEventListener("pointerleave", syncPortraitPlayback);
+  portraitFrame.addEventListener("focusin", syncPortraitPlayback);
+  portraitFrame.addEventListener("focusout", syncPortraitPlayback);
+}
 
 yearElement.textContent = String(new Date().getFullYear());
 

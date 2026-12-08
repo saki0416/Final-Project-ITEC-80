@@ -4,7 +4,7 @@ A responsive personal portfolio built with HTML, CSS, and JavaScript. It highlig
 
 Features
 
-- Hero with a typing name effect, personal portrait, and direct email contact
+- Hero with a typing name effect, personal portrait that crossfades to a looping video on hover or keyboard focus, and direct email contact
 - Three project cards for the Coffee Management System, Spoonful, and DICT Cybercage
 - Skills grouped into languages, web fundamentals, and frameworks/tools
 - Click-to-expand skill cards with locally stored Devicon logos
@@ -32,6 +32,7 @@ Folder structure
 ├── assets/
 │   ├── favicon.svg
 │   ├── luis-alfonso-gonzalez.png
+│   ├── profile-hover.mp4
 │   └── skills/
 │       └── (local technology logo SVGs)
 ├── css/
