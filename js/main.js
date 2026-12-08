@@ -63,7 +63,7 @@ skillCards.forEach((card) => {
 
 if (portraitFrame && portraitVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const syncPortraitPlayback = () => {
-    const shouldPlay = portraitFrame.matches(":hover") || portraitFrame.contains(document.activeElement);
+    const shouldPlay = portraitFrame.matches(":hover, :focus-visible");
     portraitFrame.classList.toggle("is-playing", shouldPlay);
 
     if (shouldPlay) {
